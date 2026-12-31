@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrendsAndTreat | Pay creators to share your content</title>
+<meta name="description" content="Brands in India pay social media creators to share their content. Prices in rupees, a 10% platform fee, and refunds for anything not shared.">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="/" aria-label="TrendsAndTreat home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="var(--primary)"/><g fill="none" stroke="var(--on)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 13V40Q22 50 31 50M14 23H30"/><path d="M36 42 50 28M40 27H51V38"/></g></svg><span>trends<i>↗</i>treat</span></a>
+<nav aria-label="Main"><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+</div></header>
+<main>
+
+<div class="wrap hero">
+<div>
+<h1>Pay creators to share your content</h1>
+<p class="lead">Upload a photo or video, pick the creators and set a price per share. If a creator doesn't share it, that part of your money is refunded.</p>
+<a class="btn" href="/contact">Ask for access</a>
+<p class="small muted" style="margin-top:1rem">We are not open to everyone yet. Write to us and we'll set you up.</p>
+</div>
+<div class="card" id="pricing">
+<h2 style="font-size:1.4rem">Work out the price</h2>
+<div class="fields">
+<label>Price per share (₹)<input id="price" type="number" inputmode="decimal" min="1" max="1000000" value="500"></label>
+<label>Number of shares<input id="shares" type="number" inputmode="numeric" min="1" max="1000" step="1" value="10"></label>
+</div>
+<dl aria-live="polite">
+<div class="total"><dt>Brand pays</dt><dd id="total">₹5,000.00</dd></div>
+<div><dt>Our fee (10%)</dt><dd id="fee">₹500.00</dd></div>
+<div><dt>Payment company's charge (example)</dt><dd id="charge">₹118.00</dd></div>
+<div><dt>Creators receive</dt><dd id="net">₹4,382.00</dd></div>
+</dl>
+<p class="small muted" style="margin:.75rem 0 0">The brand pays the total up front, with nothing added on top. The example charge is 2% plus 18% GST on that charge. The real one depends on how you pay.</p>
+</div>
+</div>
+<section id="how"><div class="wrap">
+<h2>How it works</h2>
+<ol class="cols">
+<li><h3>Set up a campaign</h3><p>Add your content, choose creators and set a price per share. Give them 7, 14 or 30 days.</p></li>
+<li><h3>Pay the total</h3><p>You pay online in rupees before creators start.</p></li>
+<li><h3>Creators share it</h3><p>Each creator shares to their own feed or Story. You have 3 days to check each share.</p></li>
+<li><h3>Money is settled</h3><p>Creators are paid for approved shares. The part for anything not shared goes back to you.</p></li>
+</ol>
+</div></section>
+<section><div class="wrap">
+<h2>Free tools for creators</h2>
+<p class="muted">Creators don't pay to use TrendsAndTreat. We earn from the 10% fee on paid shares.</p>
+<div class="cols">
+<div><h3>One page for every link</h3><p>Links, videos and products together. Product links open the creator's own shop, so we don't take that payment.</p></div>
+<div><h3>Post and schedule</h3><p>Publish to Instagram, Threads, YouTube Shorts, LinkedIn and Facebook Pages.</p></div>
+<div><h3>Media kit</h3><p>A page for brands with the creator's stats, rates and a contact form.</p></div>
+<div><h3>Replies and updates</h3><p>Reply to comments, send a link to people who comment a keyword, and email fans who signed up.</p></div>
+</div>
+</div></section>
+<section><div class="wrap">
+<h2>Questions</h2>
+<details><summary>What happens if a creator doesn't share?</summary><p>The campaign closes at the deadline and that part is refunded to the card or UPI you paid with, minus the payment company's charge on it. See <a href="/refunds">refunds and cancellation</a>.</p></details>
+<details><summary>What if I don't answer within 3 days?</summary><p>We check the share ourselves and pay the creator if it was done as agreed.</p></details>
+<details><summary>How are creators paid?</summary><p>In rupees, to the payout details they give us, after the share is approved.</p></details>
+<details><summary>Do you ship anything?</summary><p>No. This is an online service, so there is no shipping or delivery.</p></details>
+</div></section>
+<script>
+const $ = (id) => document.getElementById(id);
+const inr = (n) => n.toLocaleString('en-IN', { style: 'currency', currency: 'INR' });
+const round = (n) => Math.round(n * 100) / 100;
+function update() {
+  const ok = $('price').value && $('shares').value && $('price').checkValidity() && $('shares').checkValidity();
+  const total = ok ? round($('price').value * $('shares').value) : 0;
+  const fee = round(total * 0.10), charge = round(total * 0.0236);
+  for (const [id, n] of Object.entries({ total, fee, charge, net: total - fee - charge })) $(id).textContent = ok ? inr(n) : '–';
+}
+$('price').oninput = $('shares').oninput = update;
+update();
+</script>
+</main>
+<footer><div class="wrap">
+<div><strong>TrendsAndTreat</strong><br>Operated by Truetech<br>Wadi, Nagpur, Maharashtra, India<br><a href="mailto:treandsandtreat@gmail.com">treandsandtreat@gmail.com</a><br><a href="tel:+919130462523">+91 91304 62523</a></div>
+<nav aria-label="Company"><a href="/about">About us</a><a href="/contact">Contact us</a><a href="/#pricing">Pricing</a></nav>
+<nav aria-label="Policies"><a href="/terms">Terms and conditions</a><a href="/privacy">Privacy policy</a><a href="/refunds">Refunds and cancellation</a></nav>
+</div></footer>
+</body>
+</html>
